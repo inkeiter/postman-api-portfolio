@@ -48,13 +48,6 @@ Result of a full run (all checks passed):
 
 - The service requires credentials in the request body even for some GET requests, so those requests keep the body.
 - Error messages are checked by the presence of the `detail` field, not by exact text, to keep the tests stable.
-
-## What I would add next
-
-- More negative cases: missing required fields, invalid field values
-- Response schema validation
-- Running the collection in CI with Newman
-
 ## About
 
 Training project. Skills shown: REST API testing, Postman (environments, variables, test scripts, Collection Runner), Swagger.
