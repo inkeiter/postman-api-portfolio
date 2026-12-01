@@ -1,0 +1,573 @@
+{
+  "info": {
+    "_postman_id": "e98706e1-5834-4f96-a700-0d0e2cb91b94",
+    "name": "API project portfolio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44397656",
+    "_collection_link": "https://go.postman.co/collection/44397656-e98706e1-5834-4f96-a700-0d0e2cb91b94?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get a token raw",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));\nconst json = pm.response.json();\npm.test(\"Token is returned\", () => pm.expect(json.token).to.be.a(\"string\").and.not.empty);\npm.environment.set(\"auth_token\", json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\":\"{{username}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "аутентификация и получение токена с помощью данных в формате json"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a token raw_invalid credentials",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login is rejected (400/401/403)\", () => {\n    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403]);\n});\n\npm.test(\"Token is not returned\", () => {\n    pm.expect(pm.response.json().token).to.be.undefined;\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\":\"login123\",\r\n    \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "аутентификация и получение токена с помощью данных в формате json"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a token form-data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));\nconst json = pm.response.json();\npm.test(\"Token is returned\", () => pm.expect(json.token).to.be.a(\"string\").and.not.empty);\npm.environment.set(\"auth_token\", json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "аутентификация и получение токена с помощью данных в формате ключ-значение"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a token x-form",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));\nconst json = pm.response.json();\npm.test(\"Token is returned\", () => pm.expect(json.token).to.be.a(\"string\").and.not.empty);\npm.environment.set(\"auth_token\", json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "аутентификация и получение токена с помощью данных в формате зашифрованные ключ-значение"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a queues",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Get a queues",
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Queues list is returned\", () => pm.expect(pm.response.json()).to.be.an(\"array\").that.is.not.empty);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/queues",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "queues"
+          ]
+        },
+        "description": "запрос для получения списка очередей проектных задач"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a queues data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Get a queues data",
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Requested queue is returned\", () => pm.expect(pm.response.json().id).to.eql(2));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/queues/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "queues",
+            "2"
+          ]
+        },
+        "description": "запрос для получения списка очереди проектных задач по уникальному идентификатору"
+      },
+      "response": []
+    },
+    {
+      "name": "Create my own ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ticket created (201)\", () => pm.expect(pm.response.code).to.be.within(201));",
+              "const json = pm.response.json();",
+              "pm.test(\"Response contains ticket id\", () => pm.expect(json.id).to.exist);",
+              "pm.environment.set(\"ticket_id\", json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"due_date\": \"2026-04-25\",\n  \"assigned_to\": \"{{username}}\",\n  \"title\": \"uniq_ticket\",\n  \"created\": \"2026-04-25T15:37:23.651Z\",\n  \"modified\": \"2026-04-25T15:37:23.651Z\",\n  \"submitter_email\": \"user@example.com\",\n  \"status\": 1,\n  \"on_hold\": true,\n  \"description\": \"Privet\",\n  \"resolution\": \"Soglasovano\",\n  \"priority\": 1,\n  \"secret_key\": \"string\",\n  \"queue\": 1,\n  \"kbitem\": 2,\n  \"merged_to\": 24\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tickets"
+          ]
+        },
+        "description": "запрос для создания собственного тикета"
+      },
+      "response": []
+    },
+    {
+      "name": "Get a ticket list info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Created ticket is present in the list\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const ticketId = pm.environment.get(\"ticket_id\");",
+              "    // Ищем наш тикет в массиве (не забываем, что в JSON ID может быть строкой или числом, поэтому ==, а не ===)",
+              "    const foundTicket = jsonData.find(t => t.id == ticketId);",
+              "    pm.expect(foundTicket).to.not.be.undefined;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tickets"
+          ]
+        },
+        "description": "запрос для получения списка тикетов"
+      },
+      "response": []
+    },
+    {
+      "name": "Put a ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ticket updated (2xx)\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+              "pm.test(\"Title was updated\", () => pm.expect(pm.response.json().title).to.eql(\"uniq_ticket_1\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{auth_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": {{ticket_id}},\r\n    \"due_date\": \"2026-04-25\",\r\n    \"assigned_to\": \"{{username}}\",\r\n    \"title\": \"uniq_ticket_1\",\r\n    \"created\": \"2026-09-13T14:48:40.710600\",\r\n    \"modified\": \"2026-09-13T14:48:40.710606\",\r\n    \"submitter_email\": \"user@example.com\",\r\n    \"status\": 5,\r\n    \"on_hold\": true,\r\n    \"description\": \"Hello\",\r\n    \"resolution\": \"Approved\",\r\n    \"priority\": 3,\r\n    \"last_escalation\": null,\r\n    \"secret_key\": \"string\",\r\n    \"queue\": 2,\r\n    \"kbitem\": 2,\r\n    \"merged_to\": 24\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets/{{ticket_id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tickets",
+            "{{ticket_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Put a ticket without token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request without token is rejected (401)\", () => {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"Error message is returned\", () => {",
+              "    pm.expect(pm.response.json()).to.have.property(\"detail\", \"Учетные данные не были предоставлены.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": {{ticket_id}},\r\n    \"due_date\": \"2026-04-25\",\r\n    \"assigned_to\": \"login123\",\r\n    \"title\": \"uniq_ticket_1\",\r\n    \"created\": \"2026-09-13T14:48:40.710600\",\r\n    \"modified\": \"2026-09-13T14:48:40.710606\",\r\n    \"submitter_email\": \"user@example.com\",\r\n    \"status\": 5,\r\n    \"on_hold\": true,\r\n    \"description\": \"Hello\",\r\n    \"resolution\": \"Approved\",\r\n    \"priority\": 3,\r\n    \"last_escalation\": null,\r\n    \"secret_key\": \"string\",\r\n    \"queue\": 2,\r\n    \"kbitem\": 2,\r\n    \"merged_to\": 24\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets/{{ticket_id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tickets",
+            "{{ticket_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ticket deleted (204)\", () => pm.expect(pm.response.code).to.be.within(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets/{{ticket_id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tickets",
+            "{{ticket_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a non-existent ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Non-existent ticket returns 404\", () => {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets/999999999999999999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tickets",
+            "999999999999999999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
