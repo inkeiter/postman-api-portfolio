@@ -44,10 +44,6 @@ Result of a full run (all checks passed):
 
 ![Collection Runner results](docs/runner_success.png)
 
-## Notes
-
-- The service requires credentials in the request body even for some GET requests, so those requests keep the body.
-- Error messages are checked by the presence of the `detail` field, not by exact text, to keep the tests stable.
 ## About
 
 Training project. Skills shown: REST API testing, Postman (environments, variables, test scripts, Collection Runner), Swagger.
