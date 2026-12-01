@@ -42,7 +42,7 @@ The collection was built against a training service. Its address and credentials
 
 Result of a full run (all checks passed):
 
-![Collection Runner results](docs/runner-results.png)
+![Collection Runner results](docs/runner_success.png)
 
 ## Notes
 
